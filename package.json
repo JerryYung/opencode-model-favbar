@@ -1,0 +1,53 @@
+{
+  "name": "opencode-model-favbar",
+  "version": "0.1.0",
+  "description": "One-click switching between native favorite models from the OpenCode V2 session sidebar",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "tui",
+    "model",
+    "favorites",
+    "switcher"
+  ],
+  "license": "MIT",
+  "author": "JerryYung",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JerryYung/opencode-model-favbar.git"
+  },
+  "homepage": "https://github.com/JerryYung/opencode-model-favbar#readme",
+  "bugs": {
+    "url": "https://github.com/JerryYung/opencode-model-favbar/issues"
+  },
+  "type": "module",
+  "exports": {
+    "./tui": "./tui.ts"
+  },
+  "files": [
+    "tui.ts",
+    "i18n.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.2.5",
+    "@opentui/core": ">=0.8.1",
+    "@opentui/solid": ">=0.8.1",
+    "solid-js": ">=1.9.12"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    },
+    "@opentui/core": {
+      "optional": true
+    },
+    "@opentui/solid": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    }
+  }
+}
