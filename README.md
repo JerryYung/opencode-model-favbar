@@ -3,6 +3,8 @@
 **One-click switching between your favorite models, right in the OpenCode TUI sidebar.**
 **在 OpenCode TUI 侧边栏一键切换你收藏的模型。**
 
+![Favorite models section in the sidebar / 侧边栏中的收藏模型区块](assets/screenshot.png)
+
 A TUI plugin for [OpenCode](https://opencode.ai) V2. It shows a persistent ★ **Favorite models** section in the session sidebar. Click a row — or run `/favbar` — and the plugin switches the model immediately: no native picker pops up, no second confirmation.
 
 一个面向 [OpenCode](https://opencode.ai) V2 的 TUI 插件。它会在会话侧边栏常驻一个 ★「收藏模型」区块：鼠标**单击某一行**（或运行 `/favbar`）即可**立即切换模型**——不弹出原生选择器，也无需二次确认。
