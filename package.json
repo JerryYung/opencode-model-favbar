@@ -28,6 +28,8 @@
     "tui.ts",
     "i18n.ts",
     "README.md",
+    "README.zh-CN.md",
+    "assets",
     "LICENSE"
   ],
   "peerDependencies": {
