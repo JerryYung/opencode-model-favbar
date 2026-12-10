@@ -25,17 +25,13 @@ A TUI plugin for [OpenCode](https://opencode.ai) V2. It shows a persistent ★ *
 
 ## Install
 
-**From npm:**
-
-```sh
-opencode plugin add opencode-model-favbar
-```
-
-**From GitHub:**
+**From GitHub (available now):**
 
 ```sh
 opencode plugin add github:JerryYung/opencode-model-favbar
 ```
+
+**From npm:** not published yet — coming soon.
 
 **Local copy:** copy this folder to `~/.config/opencode/plugins/opencode-model-favbar`, then register it in `~/.config/opencode/cli.json`:
 

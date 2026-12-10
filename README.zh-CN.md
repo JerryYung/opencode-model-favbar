@@ -25,17 +25,13 @@
 
 ## 安装
 
-**从 npm 安装：**
-
-```sh
-opencode plugin add opencode-model-favbar
-```
-
-**从 GitHub 安装：**
+**从 GitHub 安装（当前可用）：**
 
 ```sh
 opencode plugin add github:JerryYung/opencode-model-favbar
 ```
+
+**从 npm 安装：** 尚未发布，暂不支持。
 
 **本地安装：** 将本目录复制到 `~/.config/opencode/plugins/opencode-model-favbar`，并在 `~/.config/opencode/cli.json` 中注册：
 
