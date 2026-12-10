@@ -8,8 +8,8 @@
  * 循环到目标模型（全程不打开任何弹窗）；若当前版本没有该命令，则回退为
  * 驱动原生模型选择器自动定位并提交（选择器会闪一下，但不需要二次操作）。
  *
- * 界面文案支持中英文：默认跟随系统语言，也可通过 options.language 强制
- * 指定（"zh" / "en"），翻译表见 i18n.ts。
+ * 界面文案支持中英文：默认英文，也可通过 options.language 指定
+ * "zh" / "en" / "auto"（auto 跟随系统语言），翻译表见 i18n.ts。
  */
 import { Plugin } from "@opencode/plugin/tui"
 import type { Context } from "@opencode/plugin/tui/context"
@@ -20,7 +20,7 @@ import { readFile } from "node:fs/promises"
 import { execFile } from "node:child_process"
 import { promisify } from "node:util"
 import { isAbsolute, join } from "node:path"
-import { resolveLanguage, translations } from "./i18n"
+import { resolve_language, translations } from "./i18n"
 
 type ModelRef = { providerID: string; modelID: string }
 type Preferences = { favorite: ModelRef[]; variant: Record<string, string> }
@@ -72,8 +72,8 @@ function element(tag: string, props: Record<string, unknown>, children: JSX.Elem
 export default Plugin.define({
   id: "model-favbar",
   async setup(context: Context) {
-    // 语言：显式配置优先，其次跟随系统语言（见 i18n.ts）。
-    const t = translations[resolveLanguage((context.options as { language?: unknown } | undefined)?.language)]
+    // 语言：默认英文；显式配置优先（见 i18n.ts）。
+    const t = translations[resolve_language((context.options as { language?: unknown } | undefined)?.language)]
     const [state, setState] = createSignal<State>({})
     const [busy, setBusy] = createSignal(false)
     let disposed = false

@@ -15,7 +15,7 @@
 - 与 `/models` 里 `Ctrl+F` 收藏的是同一份数据
 - ● 标记当前模型
 - 切换后自动恢复该模型保存的 reasoning variant
-- 中英文界面：默认跟随系统语言，也可通过配置强制指定
+- 中英文界面：默认英文，也可通过配置设置为 `zh` / `en` / `auto`（auto 跟随系统语言）
 - 键盘备选：`/favbar` 命令与命令面板
 
 ## 环境要求
@@ -74,7 +74,7 @@ opencode plugin add github:JerryYung/opencode-model-favbar
 
 | 选项 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| `language` | `"zh"` \| `"en"` | 自动（跟随系统语言） | 界面语言 |
+| `language` | `"zh"` \| `"en"` \| `"auto"` | `"en"` | 界面语言；`auto` 跟随系统语言 |
 | `stateFile` | string（绝对路径） | 自动 | 手动指定 `model.json` 路径，仅非标准 state 位置时需要 |
 
 ## 工作原理

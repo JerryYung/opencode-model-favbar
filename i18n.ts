@@ -1,7 +1,7 @@
 /**
  * 国际化模块
  *
- * [输入]: 插件 options.language（可选）或系统语言环境
+ * [输入]: 插件 options.language（"zh" | "en" | "auto"，默认英文）
  * [输出]: 当前语言与翻译表
  * [定位]: 被 tui.ts 使用
  */
@@ -36,10 +36,10 @@ export type Translation = {
 // 语言检测
 // ============================================================================
 /**
- * 检测用户系统语言
+ * 检测用户系统语言（仅在 language: "auto" 时使用）
  * 优先使用 Intl API，回退到环境变量，默认英文
  */
-function detectLanguage(): Language {
+function detect_language(): Language {
     // 1. 优先使用 Intl API（更可靠）
     try {
         const intlLocale = Intl.DateTimeFormat().resolvedOptions().locale
@@ -58,13 +58,15 @@ function detectLanguage(): Language {
 }
 
 /**
- * 解析最终语言：显式配置（options.language）优先，其次跟随系统语言。
- * @param option 插件 options.language，"zh" | "en" | 其他（视为自动）
+ * 解析最终语言：默认英文；显式配置 "zh" / "en" 优先；"auto" 跟随系统语言。
+ * @param option 插件 options.language
  */
-export function resolveLanguage(option: unknown): Language {
+export function resolve_language(option: unknown): Language {
     if (option === "zh" || option === "en")
         return option
-    return detectLanguage()
+    if (option === "auto")
+        return detect_language()
+    return "en"
 }
 
 // ============================================================================

@@ -15,7 +15,7 @@ A TUI plugin for [OpenCode](https://opencode.ai) V2. It shows a persistent ★ *
 - Reads the same favorites you set with `Ctrl+F` in `/models`
 - ● marks the active model
 - Restores the model's saved reasoning variant after switching
-- Bilingual UI: follows the system language, or force `zh` / `en` via options
+- Bilingual UI: English by default; set `zh`, `en`, or `auto` via options
 - Keyboard alternative: `/favbar` command and command palette
 
 ## Requirements
@@ -74,7 +74,7 @@ In `~/.config/opencode/cli.json`:
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `language` | `"zh"` \| `"en"` | auto (follows system language) | UI language |
+| `language` | `"zh"` \| `"en"` \| `"auto"` | `"en"` | UI language; `auto` follows the system language |
 | `stateFile` | string (absolute path) | auto | Override the path to OpenCode's `model.json`, for non-standard state locations |
 
 ## How it works
