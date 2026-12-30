@@ -203,7 +203,7 @@ export default Plugin.define({
       if (!busy() && context.keymap.mode.current() === "base") context.keymap.dispatch("model.list")
     }
 
-    /** 侧边栏视图：标题 + 收藏行，当前模型用 ● 标出。 */
+    /** 侧边栏视图：标题 + 收藏行，当前模型以绿色 ● 标出。 */
     function render(): JSX.Element {
       const container = createElement("box")
       setProp(container, "id", "model-favbar.sidebar")
@@ -213,6 +213,8 @@ export default Plugin.define({
       insert(container, () => {
         const textColor = context.theme.text.base
         const muted = context.theme.text.muted
+        // 当前模型使用主题的成功色（绿色）高亮
+        const activeColor = context.theme.text.feedback.success.base
         const list = rows()
         const selected = current()
         const status = state().error ?? (!state().preferences || catalog() === undefined ? t.loading : "ready")
@@ -242,7 +244,7 @@ export default Plugin.define({
                   void select(row)
                 },
               }, [
-                text(`${sameModel(selected, row) ? "●" : " "} ${row.name}`, sameModel(selected, row) ? textColor : muted),
+                text(`${sameModel(selected, row) ? "●" : " "} ${row.name}`, sameModel(selected, row) ? activeColor : muted),
                 text(`  ${row.provider}`, muted),
               ]))),
         ]

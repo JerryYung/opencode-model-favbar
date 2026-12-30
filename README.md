@@ -13,7 +13,7 @@ A TUI plugin for [OpenCode](https://opencode.ai) V2. It shows a persistent ★ *
 - ★ Persistent favorites bar in the session sidebar
 - One mouse click switches the model, no dialogs
 - Reads the same favorites you set with `Ctrl+F` in `/models`
-- ● marks the active model
+- 🟢 Highlights the active model in green (`●`)
 - Restores the model's saved reasoning variant after switching
 - Bilingual UI: English by default; set `zh`, `en`, or `auto` via options
 - Keyboard alternative: `/favbar` command and command palette
@@ -47,7 +47,7 @@ Restart OpenCode after installing.
 ## Usage
 
 1. Open any session. The sidebar shows a ★ **Favorite models** section listing the models you starred in `/models` (press `Ctrl+F` there).
-2. **Click a row** to switch immediately. The active model is marked with `●`.
+2. **Click a row** to switch immediately. The active model is marked with a green `●`.
 3. No favorites yet? Open `/models`, highlight a model, press `Ctrl+F`. The section refreshes automatically within about a second.
 4. Keyboard alternative: run `/favbar`, or find **Switch favorite model** in the command palette (`Ctrl+P`).
 
