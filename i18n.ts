@@ -21,6 +21,7 @@ export type Translation = {
     // 提示
     toastTitle: string
     dialogBusy: string
+    saveFailed: (message: string) => string
     // 侧边栏界面
     title: string
     titleBusy: string
@@ -84,6 +85,7 @@ export const translations: Record<Language, Translation> = {
         // 提示
         toastTitle: "收藏模型",
         dialogBusy: "请先关闭当前弹窗，再点击收藏模型。",
+        saveFailed: (message) => `无法保存折叠状态：${message}`,
         // 侧边栏界面
         title: "★ 收藏模型",
         titleBusy: "★ 收藏模型 · 切换中…",
@@ -105,6 +107,7 @@ export const translations: Record<Language, Translation> = {
         // 提示
         toastTitle: "Favorite models",
         dialogBusy: "Close the current dialog before clicking a favorite model.",
+        saveFailed: (message) => `Could not save the folded state: ${message}`,
         // 侧边栏界面
         title: "★ Favorite models",
         titleBusy: "★ Favorite models · Switching…",

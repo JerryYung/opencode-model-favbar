@@ -11,6 +11,7 @@
 ## 特性
 
 - ★ 会话侧边栏常驻收藏栏
+- ▾/▸ 点击 ★「收藏模型」标题可折叠或展开整个收藏区域，折叠状态跨重启保留
 - 单击即切换，无弹窗、无二次确认
 - 与 `/models` 里 `Ctrl+F` 收藏的是同一份数据
 - 🟢 当前模型以绿色 `●` 高亮显示
@@ -47,7 +48,7 @@ opencode plugin add github:JerryYung/opencode-model-favbar
 ## 使用
 
 1. 打开任意会话，侧边栏会出现 ★「收藏模型」区块，列出你在 `/models` 里用 `Ctrl+F` 收藏的模型。
-2. **单击某一行**即可立即切换，当前模型用绿色 `●` 标出。
+2. **单击某一行**即可立即切换，当前模型用绿色 `●` 标出。点击 ★「收藏模型」标题可折叠或展开该分组，折叠状态会被记住。
 3. 还没有收藏？在 `/models` 中高亮一个模型按 `Ctrl+F` 收藏，侧边栏会在约 1 秒内自动刷新。
 4. 键盘方式：运行 `/favbar`，或在命令面板（`Ctrl+P`）中搜索 **切换收藏模型**。
 
@@ -78,6 +79,7 @@ opencode plugin add github:JerryYung/opencode-model-favbar
 - **数据来源：** OpenCode 自己的收藏文件（`state/model.json`）中的 `favorite` 字段，与原生选择器的 Favorites 分组是同一份数据；插件只读不写。
 - **切换方式：** 优先用内置的 `model.cycle_favorite` / `model.cycle_favorite_reverse` 命令步进到目标模型，全程无弹窗；若你的版本缺少这些命令，则回退为驱动原生选择器（打开→定位→提交）自动完成——对你而言仍是一次点击。
 - **变体恢复：** 切换后自动恢复该模型上次使用的 reasoning variant。
+- **折叠：** 点击标题行会切换保存在 OpenCode 插件 storage（`settings`）中的 `collapsed` 标志，重启后保持折叠状态。
 
 ## 已知限制
 

@@ -76,6 +76,9 @@ export default Plugin.define({
     const t = translations[resolve_language((context.options as { language?: unknown } | undefined)?.language)]
     const [state, setState] = createSignal<State>({})
     const [busy, setBusy] = createSignal(false)
+    const [settings, updateSettings] = context.storage.store<{ collapsed: boolean }>("settings", {
+      initial: { collapsed: false },
+    })
     let disposed = false
     let file: string | undefined
 
@@ -85,6 +88,18 @@ export default Plugin.define({
     const current = () => context.ui.model.current()
     const notify = (message: string) =>
       context.ui.toast.show({ title: t.toastTitle, message, variant: "warning", duration: 4000 })
+
+    /** 切换收藏模型列表的折叠状态并持久化到插件 storage。 */
+    async function toggleCollapsed() {
+      if (disposed) return
+      try {
+        await updateSettings((draft) => {
+          draft.collapsed = !draft.collapsed
+        })
+      } catch (error) {
+        notify(t.saveFailed(error instanceof Error ? error.message : String(error)))
+      }
+    }
 
     /** 当前有效收藏：过滤掉目录里已不可用的模型，顺序与原生选择器 Favorites 分组一致。 */
     const rows = (): Row[] => {
@@ -203,7 +218,7 @@ export default Plugin.define({
       if (!busy() && context.keymap.mode.current() === "base") context.keymap.dispatch("model.list")
     }
 
-    /** 侧边栏视图：标题 + 收藏行，当前模型以绿色 ● 标出。 */
+    /** 侧边栏视图：可折叠标题 + 收藏行，当前模型以绿色 ● 标出。 */
     function render(): JSX.Element {
       const container = createElement("box")
       setProp(container, "id", "model-favbar.sidebar")
@@ -215,10 +230,22 @@ export default Plugin.define({
         const muted = context.theme.text.muted
         // 当前模型使用主题的成功色（绿色）高亮
         const activeColor = context.theme.text.feedback.success.base
+        const collapsed = settings.collapsed === true
         const list = rows()
         const selected = current()
         const status = state().error ?? (!state().preferences || catalog() === undefined ? t.loading : "ready")
         const text = (value: string, fg = textColor) => element("text", { fg, wrapMode: "none", overflow: "hidden" }, [value])
+        // 点击标题行切换折叠状态，箭头指示当前是展开（▾）还是折叠（▸）
+        const titleEntry = element("box", {
+          id: "model-favbar.title",
+          width: "100%",
+          onMouseUp: (event: MouseEvent) => {
+            if (event.button !== 0) return
+            event.stopPropagation()
+            void toggleCollapsed()
+          },
+        }, [text(`${collapsed ? "▸" : "▾"} ${busy() ? t.titleBusy : t.title}`, textColor)])
+        if (collapsed) return [titleEntry]
         const open = element("box", {
           id: "model-favbar.open",
           width: "100%",
@@ -229,7 +256,7 @@ export default Plugin.define({
           },
         }, [text(t.openModels, muted)])
         return [
-          text(busy() ? t.titleBusy : t.title, textColor),
+          titleEntry,
           ...(status !== "ready"
             ? [text(status, muted), open]
             : list.length === 0

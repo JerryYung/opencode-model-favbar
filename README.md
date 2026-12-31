@@ -11,6 +11,7 @@ A TUI plugin for [OpenCode](https://opencode.ai) V2. It shows a persistent ★ *
 ## Features
 
 - ★ Persistent favorites bar in the session sidebar
+- ▾/▸ Click the ★ **Favorite models** title to fold or expand the section; the folded state is saved across restarts
 - One mouse click switches the model, no dialogs
 - Reads the same favorites you set with `Ctrl+F` in `/models`
 - 🟢 Highlights the active model in green (`●`)
@@ -47,7 +48,7 @@ Restart OpenCode after installing.
 ## Usage
 
 1. Open any session. The sidebar shows a ★ **Favorite models** section listing the models you starred in `/models` (press `Ctrl+F` there).
-2. **Click a row** to switch immediately. The active model is marked with a green `●`.
+2. **Click a row** to switch immediately. The active model is marked with a green `●`. Click the ★ **Favorite models** title to fold or expand the section; the folded state is remembered.
 3. No favorites yet? Open `/models`, highlight a model, press `Ctrl+F`. The section refreshes automatically within about a second.
 4. Keyboard alternative: run `/favbar`, or find **Switch favorite model** in the command palette (`Ctrl+P`).
 
@@ -78,6 +79,7 @@ In `~/.config/opencode/cli.json`:
 - **Data source:** the `favorite` array in OpenCode's own preferences file (`state/model.json`) — the same list the native `/models` picker shows under Favorites. The plugin only reads it, never writes.
 - **Switching:** it first uses OpenCode's built-in `model.cycle_favorite` / `model.cycle_favorite_reverse` commands to step to the target model, so no dialog opens at all. If those commands are unavailable in your version, it falls back to driving the native model picker (open → navigate → submit) — still a single click for you.
 - **Variant:** after switching, the reasoning variant you last used with that model is restored when available.
+- **Folding:** clicking the section title toggles a `collapsed` flag stored in OpenCode plugin storage (`settings`), so the folded state survives restarts.
 
 ## Known limitations
 
