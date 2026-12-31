@@ -21,7 +21,7 @@ A TUI plugin for [OpenCode](https://opencode.ai) V2. It shows a persistent ★ *
 
 ## Requirements
 
-- OpenCode V2 (tested on 2.4.1; requires the built-in favorite-cycle commands, present since early 2.x)
+- OpenCode V2 (tested on 2.7.0; requires the built-in favorite-cycle commands, present since early 2.x)
 - The session sidebar must be visible — OpenCode hides it automatically on narrow terminals
 
 ## Install

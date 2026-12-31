@@ -21,7 +21,7 @@
 
 ## 环境要求
 
-- OpenCode V2（已在 2.4.1 测试；需要内置的 favorite-cycle 命令，2.x 早期版本即已提供）
+- OpenCode V2（已在 2.7.0 测试；需要内置的 favorite-cycle 命令，2.x 早期版本即已提供）
 - 需要会话侧边栏可见（终端过窄时 OpenCode 会自动隐藏它）
 
 ## 安装
